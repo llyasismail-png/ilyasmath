@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ilyasmath - Deret Fibonacci</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">ilyasmath</div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#history">Sejarah</a></li>
+      <li><a href="#formula">Rumus</a></li>
+      <li><a href="#calculator">Kalkulator</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+      <h1>Deret Fibonacci</h1>
+
+      <p>
+        Media pembelajaran interaktif matematika diskrit
+        tentang deret Fibonacci dengan tampilan modern
+        dan responsive.
+      </p>
+
+      <button onclick="scrollToSection()">
+        Mulai Belajar
+      </button>
+    </div>
+
+    <div class="hero-animation">
+
+      <div class="circle">0</div>
+      <div class="circle">1</div>
+      <div class="circle">1</div>
+      <div class="circle">2</div>
+      <div class="circle">3</div>
+      <div class="circle">5</div>
+      <div class="circle">8</div>
+
+    </div>
+
+  </section>
+
+  <!-- HISTORY -->
+  <section class="section" id="history">
+
+    <h2>Sejarah Fibonacci</h2>
+
+    <div class="card">
+
+      <p>
+        Deret Fibonacci diperkenalkan oleh Leonardo of Pisa
+        atau Fibonacci melalui bukunya Liber Abaci tahun 1202.
+      </p>
+
+      <p>
+        Deret ini muncul dari masalah pertumbuhan populasi
+        kelinci yang menghasilkan pola bilangan unik:
+      </p>
+
+      <h3>
+        0, 1, 1, 2, 3, 5, 8, 13, 21, ...
+      </h3>
+
+    </div>
+
+  </section>
+
+  <!-- FORMULA -->
+  <section class="section" id="formula">
+
+    <h2>Rumus Fibonacci</h2>
+
+    <div class="formula-container">
+
+      <div class="card formula-card">
+
+        <h3>Definisi Rekursif</h3>
+
+        <p>
+          Fn = Fn-1 + Fn-2
+        </p>
+
+        <small>
+          dengan F0 = 0 dan F1 = 1
+        </small>
+
+      </div>
+
+      <div class="card formula-card">
+
+        <h3>Rumus Binet</h3>
+
+        <p>
+          Fn = (φⁿ − ψⁿ) / √5
+        </p>
+
+        <small>
+          digunakan untuk menghitung Fibonacci secara langsung
+        </small>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GOLDEN RATIO -->
+  <section class="section">
+
+    <h2>Golden Ratio</h2>
+
+    <div class="card">
+
+      <p>
+        Rasio antara dua bilangan Fibonacci yang berurutan
+        akan mendekati nilai emas:
+      </p>
+
+      <h3>φ = 1.618033...</h3>
+
+      <div class="ratio-box">
+        <span>55 / 34 = 1.617</span>
+        <span>89 / 55 = 1.618</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section" id="calculator">
+
+    <h2>Kalkulator Fibonacci</h2>
+
+    <div class="card calculator-card">
+
+      <input
+        type="number"
+        id="fibInput"
+        placeholder="Masukkan angka..."
+      >
+
+      <button onclick="generateFibonacci()">
+        Generate
+      </button>
+
+      <div id="result"></div>
+
+    </div>
+
+  </section>
+
+  <!-- APPLICATION -->
+  <section class="section">
+
+    <h2>Aplikasi Fibonacci</h2>
+
+    <div class="application-grid">
+
+      <div class="card app-card">
+        <h3>🌸 Alam</h3>
+        <p>
+          Pola bunga, spiral kerang,
+          dan susunan daun tumbuhan.
+        </p>
+      </div>
+
+      <div class="card app-card">
+        <h3>💻 Komputer</h3>
+        <p>
+          Digunakan dalam algoritma,
+          struktur data, dan AI.
+        </p>
+      </div>
+
+      <div class="card app-card">
+        <h3>🎨 Seni</h3>
+        <p>
+          Rasio emas digunakan
+          pada desain dan arsitektur.
+        </p>
+      </div>
+
+      <div class="card app-card">
+        <h3>📈 Keuangan</h3>
+        <p>
+          Fibonacci retracement
+          dalam analisis saham.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+
+    <!-- QUIZ -->
+<section class="section" id="quiz">
+
+  <h2>Quiz Fibonacci</h2>
+
+  <div class="card quiz-card">
+
+    <h3 id="question">
+      Loading question...
+    </h3>
+
+    <div id="answers" class="quiz-options">
+
+    </div>
+
+    <h2 id="score">
+      Score: 0
+    </h2>
+
+    <div class="quiz-buttons">
+
+      <button onclick="nextQuestion()">
+        Next
+      </button>
+
+      <button onclick="resetQuiz()">
+        Reset
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h3>ilyasmath</h3>
+
+    <p>
+      Built with ❤️ for Discrete Mathematics
+    </p>
+
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
